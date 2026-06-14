@@ -1,0 +1,6 @@
+{
+  "name": "Lumière",
+  "description": "A premium minimalist luxury fashion boutique with adaptive shopping, wishlist, cart, checkout, profile and admin control screens.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

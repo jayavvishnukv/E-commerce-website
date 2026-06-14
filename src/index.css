@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ============================================
+   LIGHT MODE (default) CSS Variables
+   ============================================ */
+:root {
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f3f4f6;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: #f3f4f6;
+
+  --text-primary: #191c1d;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --text-inverted: #ffffff;
+
+  --border-primary: #e5e7eb;
+  --border-secondary: #d1d5db;
+  --border-focus: #000000;
+
+  --accent-black: #000000;
+  --accent-white: #ffffff;
+  --scrollbar-track: #f8f9fa;
+  --scrollbar-thumb: #000000;
+}
+
+/* ============================================
+   DARK MODE CSS Variables
+   ============================================ */
+.dark {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  --bg-card: #161616;
+  --bg-input: #1e1e1e;
+  --bg-hover: #222222;
+
+  --text-primary: #f0f0f0;
+  --text-secondary: #a3a3a3;
+  --text-muted: #6b6b6b;
+  --text-inverted: #000000;
+
+  --border-primary: #2a2a2a;
+  --border-secondary: #333333;
+  --border-focus: #ffffff;
+
+  --accent-black: #ffffff;
+  --accent-white: #000000;
+  --scrollbar-track: #0a0a0a;
+  --scrollbar-thumb: #ffffff;
+}
+
+/* ============================================
+   BASE STYLES using CSS variables
+   ============================================ */
+@layer base {
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-primary);
+  }
+
+  /* Dark mode: invert white backgrounds to dark */
+  .dark .bg-white {
+    background-color: var(--bg-card) !important;
+  }
+
+  .dark .bg-gray-50,
+  .dark .bg-neutral-50 {
+    background-color: var(--bg-tertiary) !important;
+  }
+
+  .dark .bg-neutral-100,
+  .dark .bg-gray-100 {
+    background-color: #222222 !important;
+  }
+
+  /* Dark mode text overrides */
+  .dark .text-gray-900,
+  .dark .text-gray-950,
+  .dark .text-neutral-900,
+  .dark .text-black {
+    color: var(--text-primary) !important;
+  }
+
+  .dark .text-gray-600,
+  .dark .text-gray-700,
+  .dark .text-gray-800 {
+    color: var(--text-secondary) !important;
+  }
+
+  .dark .text-gray-400,
+  .dark .text-gray-500,
+  .dark .text-neutral-500 {
+    color: var(--text-muted) !important;
+  }
+
+  /* Dark mode border overrides */
+  .dark .border-gray-100,
+  .dark .border-gray-200,
+  .dark .border-gray-150 {
+    border-color: var(--border-primary) !important;
+  }
+
+  /* Dark mode: black backgrounds stay black (hero sections etc) */
+  .dark .bg-black {
+    background-color: #000000 !important;
+  }
+
+  /* Dark mode input fields */
+  .dark input,
+  .dark textarea,
+  .dark select {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) !important;
+  }
+
+  /* Dark mode: neutral buttons */
+  .dark .bg-neutral-800 {
+    background-color: #2a2a2a !important;
+  }
+
+  .dark .bg-neutral-200 {
+    background-color: #2a2a2a !important;
+  }
+
+  /* Dark mode hover states */
+  .dark .hover\:bg-neutral-100:hover {
+    background-color: #222222 !important;
+  }
+
+  /* Dark mode: admin & cards */
+  .dark .shadow-sm,
+  .dark .shadow-md,
+  .dark .shadow-lg {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+  }
+
+  /* Dark mode: amber accents stay */
+  .dark .text-amber-800 {
+    color: #d97706 !important;
+  }
+
+  /* Dark mode scrollbar */
+  .dark ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+/* Scroll snap lists */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #edeeef 25%, #f8f9fa 50%, #edeeef 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .animate-shimmer {
+  background: linear-gradient(90deg, #1a1a1a 25%, #222222 50%, #1a1a1a 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   DARK MODE TOGGLE BUTTON
+   ============================================ */
+.dark-mode-toggle {
+  width: 40px;
+  height: 22px;
+  background-color: #d1d5db;
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border: none;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.dark-mode-toggle.active {
+  background-color: #000000;
+}
+
+.dark .dark-mode-toggle.active {
+  background-color: #ffffff;
+}
+
+.dark-mode-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: white;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.dark-mode-toggle.active::after {
+  transform: translateX(18px);
+  background-color: white;
+}
+
+.dark .dark-mode-toggle.active::after {
+  background-color: #000000;
+}
